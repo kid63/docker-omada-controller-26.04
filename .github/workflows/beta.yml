@@ -1,14 +1,14 @@
-name: Build and publish Omada Ubuntu 26.04 image
+name: Build and publish Omada Beta image
 
 on:
   push:
     branches:
-      - main
+      - beta-secfix
 
   workflow_dispatch:
 
 concurrency:
-  group: omada-2604
+  group: omada-beta-secfix
   cancel-in-progress: false
 
 jobs:
@@ -44,4 +44,6 @@ jobs:
           no-cache: true
           push: true
           platforms: linux/amd64,linux/arm64
-          tags: ghcr.io/kid63/docker-omada-controller-26.04:26.04
+          tags: |
+            ghcr.io/kid63/docker-omada-controller-26.04:beta
+            ghcr.io/kid63/docker-omada-controller-26.04:beta-latest
