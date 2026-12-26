@@ -270,6 +270,19 @@ replace_jar commons-io commons-io 2.8.0 2.14.0
 replace_jar com/google/guava guava 32.1.0-jre 33.7.2-jre
 PATCH_JARS
 
+# Omada uses its own entrypoint and gosu, not the Ubuntu Pebble supervisor.
+RUN set -eu; \
+    if [ -e /usr/bin/pebble ]; then \
+        if dpkg-query -S /usr/bin/pebble >/dev/null 2>&1; then \
+            pkg="$(dpkg-query -S /usr/bin/pebble | cut -d: -f1)"; \
+            case "$pkg" in pebble|pebble-*) dpkg --purge "$pkg" ;; *) echo "Unexpected owner $pkg"; exit 1 ;; esac; \
+        else rm /usr/bin/pebble; fi; \
+    fi; \
+    test ! -e /usr/bin/pebble; \
+    gosu nobody true; \
+    echo "Jars carrying Commons IO metadata or classes:"; \
+    LC_ALL=C grep -alE 'commons-io/commons-io/pom.properties|org/apache/commons/io/input/XmlStreamReader.class|commons-io-2.8.0.jar' /opt/tplink/EAPController/lib/*.jar || true
+
 # Identify the Go runtime embedded in executables without executing them.
 RUN LC_ALL=C find /usr /opt -type f -perm /111 -size +500k -exec grep -aHoE 'go1[.][0-9]{2}[.][0-9]{1,2}' {} + | sort -u
 
