@@ -1,0 +1,17 @@
+name: Build and publish Omada Release image
+
+# Register the dispatch on the default branch. GitHub loads the actual
+# build workflow from the requested ref (release-secfix).
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check-ref:
+    runs-on: ubuntu-26.04-arm
+    steps:
+      - name: Require release-secfix
+        run: |
+          echo "::error::Select release-secfix as the workflow ref instead of main."
+          exit 1
