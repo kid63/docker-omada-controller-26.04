@@ -4,9 +4,9 @@
 ARG BASE=mbentley/ubuntu:26.04
 
 # install version (major.minor or full version); OMADA_URL set in install-omada.sh
-ARG INSTALL_VER="beta-6.4.0.55"
+ARG INSTALL_VER="6.4.0.53"
 
-# cache scope for the dependencies: INSTALL_VER without the last two numbers
+# cache scope for the dependencies: INSTALL_VER without the last two numbers (6.4.0.53 -> 6.4, beta-6.4.0.53 -> beta-6.4)
 ARG DEPS_CACHE_SCOPE="${INSTALL_VER%.*.*}"
 
 # download and extract omada controller; the package isn't arch specific so this runs on the build platform
@@ -43,7 +43,7 @@ COPY --link healthcheck.sh /healthcheck.sh
 COPY --link entrypoint-unified.sh /entrypoint.sh
 
 ARG INSTALL_VER
-RUN case "$INSTALL_VER" in beta-*.*.*.*) grep -Fx "${INSTALL_VER#beta-}" /opt/tplink/EAPController/IMAGE_OMADA_VER.txt ;; esac
+RUN case "$INSTALL_VER" in *.*.*.*) grep -Fx "$INSTALL_VER" /opt/tplink/EAPController/IMAGE_OMADA_VER.txt ;; esac
 LABEL org.opencontainers.image.version="${INSTALL_VER}"
 
 # update Bouncy Castle libraries
