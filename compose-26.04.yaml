@@ -26,4 +26,8 @@ services:
 
 volumes:
   omada-2604-data:
+    external: true
+    name: omada-2604_omada-2604-data
   omada-2604-logs:
+    external: true
+    name: omada-2604_omada-2604-logs
