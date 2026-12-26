@@ -266,10 +266,11 @@ replace_jar() {
     mv "$new.tmp" "$new"
     rm "$old"
 }
-replace_jar commons-io commons-io 2.8.0 2.14.0
+replace_jar org/apache/velocity velocity-engine-core 2.3 2.4.1
 replace_jar com/google/guava guava 32.1.0-jre 33.7.2-jre
 PATCH_JARS
 
+ARG BUILDARCH
 # Omada uses its own entrypoint and gosu, not the Ubuntu Pebble supervisor.
 RUN set -eu; \
     if [ -e /usr/bin/pebble ]; then \
@@ -279,7 +280,7 @@ RUN set -eu; \
         else rm /usr/bin/pebble; fi; \
     fi; \
     test ! -e /usr/bin/pebble; \
-    gosu nobody true; \
+    test -x "$(command -v gosu)"; if [ "$BUILDARCH" = "$TARGETARCH" ]; then gosu nobody true; fi; \
     echo "Jars carrying Commons IO metadata or classes:"; \
     LC_ALL=C grep -alE 'commons-io/commons-io/pom.properties|org/apache/commons/io/input/XmlStreamReader.class|commons-io-2.8.0.jar' /opt/tplink/EAPController/lib/*.jar || true
 
