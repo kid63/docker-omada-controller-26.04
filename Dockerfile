@@ -249,7 +249,29 @@ upgrade org/apache/httpcomponents/client5 "$HTTPCLIENT5_VER" httpclient5
 # Jackson 2 and 3 coexist. Annotations have a separate version scheme.
 upgrade com/fasterxml/jackson/core "$JACKSON2_VER" jackson-core jackson-databind
 upgrade tools/jackson/core "$JACKSON3_VER" jackson-core jackson-databind
+# Only migrate the exact upstream versions found by Grype.
+replace_jar() {
+    group=$1
+    artifact=$2
+    old="$artifact-$3.jar"
+    new="$artifact-$4.jar"
+    if [ ! -f "$old" ]; then
+        echo "No standalone $old; installed candidates:"
+        find /opt -name "$artifact-*.jar" -print
+        return
+    fi
+    echo "Updating $old to $new"
+    wget -nv -O "$new.tmp" "https://repo.maven.apache.org/maven2/$group/$artifact/$4/$new"
+    test -s "$new.tmp"
+    mv "$new.tmp" "$new"
+    rm "$old"
+}
+replace_jar commons-io commons-io 2.8.0 2.14.0
+replace_jar com/google/guava guava 32.1.0-jre 33.7.2-jre
 PATCH_JARS
+
+# Identify the Go runtime embedded in executables without executing them.
+RUN LC_ALL=C find /usr /opt -type f -perm /111 -size +500k -exec grep -aHoE 'go1[.][0-9]{2}[.][0-9]{1,2}' {} + | sort -u
 
 WORKDIR /opt/tplink/EAPController/lib
 EXPOSE 8044 8088 8043 8843 19810/udp 27001/udp 29810/udp 29811 29812 29813 29814 29815 29816 29817
