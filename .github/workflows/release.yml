@@ -45,5 +45,5 @@ jobs:
           push: true
           platforms: linux/amd64,linux/arm64
           build-args: |
-            INSTALL_VER=6.4.0.53
+            INSTALL_VER=6.4.0.57
           tags: ghcr.io/kid63/docker-omada-controller-26.04:release

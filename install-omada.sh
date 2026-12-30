@@ -15,7 +15,11 @@ apt-get update
 apt-get install --no-install-recommends -y ca-certificates unzip wget
 
 # get URL to package based on major.minor version; for information on this url API, see https://github.com/mbentley/docker-omada-controller-url
-OMADA_URL="$(wget -q -O - "https://omada-controller-url.mbentley.net/hooks/omada_ver_to_url?omada-ver=${INSTALL_VER}")"
+if [[ "$INSTALL_VER" == "6.4.0.57" ]]; then
+  OMADA_URL="https://static.tp-link.com/upload/software/2026/202612/20261230/Omada_Network_Application_v6.4.0.57_linux_x64_20261228224225.tar.gz"
+else
+  OMADA_URL="$(wget -q -O - "https://omada-controller-url.mbentley.net/hooks/omada_ver_to_url?omada-ver=${INSTALL_VER}")"
+fi
 
 # make sure OMADA_URL isn't empty
 if [ -z "${OMADA_URL}" ]

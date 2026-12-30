@@ -4,9 +4,9 @@
 ARG BASE=mbentley/ubuntu:26.04
 
 # install version (major.minor or full version); OMADA_URL set in install-omada.sh
-ARG INSTALL_VER="6.4.0.53"
+ARG INSTALL_VER="6.4.0.57"
 
-# cache scope for the dependencies: INSTALL_VER without the last two numbers (6.4.0.53 -> 6.4, beta-6.4.0.53 -> beta-6.4)
+# cache scope for the dependencies: INSTALL_VER without the last two numbers (6.4.0.57 -> 6.4, beta-6.4.0.57 -> beta-6.4)
 ARG DEPS_CACHE_SCOPE="${INSTALL_VER%.*.*}"
 
 # download and extract omada controller; the package isn't arch specific so this runs on the build platform
