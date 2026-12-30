@@ -1,4 +1,4 @@
-# Omada release 6.4.0.53 · Ubuntu 26.04
+# Omada release 6.4.0.57 · Ubuntu 26.04
 
 Branch `release-secfix` builds linux/amd64 and linux/arm64. Edit Dockerfile and install-omada.sh on this branch. The workflow .github/workflows/release.yml publishes `ghcr.io/kid63/docker-omada-controller-26.04:release`.
 
