@@ -4,7 +4,7 @@
 ARG BASE=mbentley/ubuntu:26.04
 
 # install version (major.minor or full version); OMADA_URL set in install-omada.sh
-ARG INSTALL_VER="beta-6.4.0.55"
+ARG INSTALL_VER="beta-6.5.0.7"
 
 # cache scope for the dependencies: INSTALL_VER without the last two numbers
 ARG DEPS_CACHE_SCOPE="${INSTALL_VER%.*.*}"

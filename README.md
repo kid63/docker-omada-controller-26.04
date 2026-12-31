@@ -1,4 +1,4 @@
-# Omada beta 6.4.0.55 · Ubuntu 26.04
+# Omada beta 6.5.0.7 · Ubuntu 26.04
 
 Branch `beta-secfix` builds linux/amd64 and linux/arm64. Edit Dockerfile and install-omada.sh on this branch. The workflow .github/workflows/beta.yml publishes `ghcr.io/kid63/docker-omada-controller-26.04:beta` and `:beta-latest`.
 
