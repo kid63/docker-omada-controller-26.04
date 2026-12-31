@@ -15,7 +15,7 @@ apt-get update
 apt-get install --no-install-recommends -y ca-certificates unzip wget
 
 # get URL to package based on major.minor version; for information on this url API, see https://github.com/mbentley/docker-omada-controller-url
-BETA_URL="https://static.tp-link.com/upload/beta/2026/202612/20261224/Omada_Network_Application_v6.4.0.55_linux_x64_20261222162142.tar.gz"
+BETA_URL="https://static.tp-link.com/upload/beta/2026/202612/20261231/Omada_Network_Application_v6.5.0.7_linux_x64_20261230125808.tar.gz"
 if [[ "$INSTALL_VER" == beta-* && "$BETA_URL" == *"_v${INSTALL_VER#beta-}_"* ]]; then
     OMADA_URL="$BETA_URL"
 else
